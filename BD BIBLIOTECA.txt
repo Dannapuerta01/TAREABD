@@ -1,0 +1,35 @@
+
+CREATE TABLE `Libros` (
+  `ID_libro - INT` <type>,
+  `TitulodelLibro - NVARCHAR` <type>,
+  `Anio_publicidad - INT` <type>,
+  `Genero - NVARCHAR` <type>,
+  `ID_autor FK - INT` <type>
+);
+
+CREATE TABLE `Autores` (
+  `ID_autor  - INT` <type>,
+  `Nombre - NVARCHAR` <type>,
+  `Nacionalidad  - NVARCHAR` <type>
+);
+
+CREATE TABLE `prestamos` (
+  `ID_prestamos - INT` <type>,
+  `Fecha_prestamo - INT` <type>,
+  `Fecha_devolucion  - INT` <type>,
+  `ID_usuarios FK - INT` <type>,
+  `ID_libro FK - INT` <type>,
+  FOREIGN KEY (`Fecha_prestamo - INT`)
+      REFERENCES `Libros`(`TitulodelLibro - NVARCHAR`)
+);
+
+CREATE TABLE `Usuarios` (
+  `ID_usuario - INT` <type>,
+  `Nombre - NVARCHAR` <type>,
+  `Correo - VARCHAR` <type>,
+  `Cedula - INT` <type>,
+  `Celular - INT` <type>
+);
+
+
+

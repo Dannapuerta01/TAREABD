@@ -1,0 +1,36 @@
+CREATE TABLE `Producto` (
+  `ID_Producto- INT` <type>,
+  `Nombre -  NVARCHAR` <type>,
+  `Precio -  DECIMAL ` <type>,
+  `ID_categoria FK - INT` <type>
+);
+
+CREATE TABLE `Categoria` (
+  `ID_categoria - INT` <type>,
+  `Nombre - NVARCHAR` <type>
+);
+
+CREATE TABLE `Detalle de pedido` (
+  `ID_detalle PK - INT` <type>,
+  `ID_pedido FK -  INT` <type>,
+  `ID_producto FK - INT` <type>,
+  `Cantidad- INT` <type>,
+  `precio_unitario - DECIMAL` <type>,
+  FOREIGN KEY (`ID_pedido FK -  INT`)
+      REFERENCES `Producto`(`Nombre -  NVARCHAR`)
+);
+
+CREATE TABLE `Pedido` (
+  `ID_pedido PK - INT` <type>,
+  `ID_clientes FK - INT` <type>,
+  `Fecha_pedido -DATE` <type>,
+  FOREIGN KEY (`ID_pedido PK - INT`)
+      REFERENCES `Detalle de pedido`(`Cantidad- INT`)
+);
+
+CREATE TABLE `Clientes` (
+  `ID_clientes PK -INT` <type>,
+  `Nombre - NVARCHAR` <type>,
+  `Correo - NVARCHAR` <type>
+);
+

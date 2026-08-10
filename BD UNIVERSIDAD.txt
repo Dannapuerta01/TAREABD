@@ -1,0 +1,33 @@
+CREATE TABLE `Profesores` (
+  `ID_Profesor PK - INT` <type>,
+  `Nombre - NVARCHAR` <type>,
+  `Correo - NVARCHAR` <type>
+);
+
+CREATE TABLE `Matriculas` (
+  `ID_Matricula PK - INT` <type>,
+  `ID_Cursos FK - INT` <type>,
+  `ID_Estudiante FK - INT` <type>,
+  `Nota_Final -DECIMAL` <type>,
+  FOREIGN KEY (`ID_Cursos FK - INT`)
+      REFERENCES `Cursos`(`Nombre - NVARCHAR`)
+);
+
+CREATE TABLE `Estudiantes` (
+  `ID_Estudiante PK - INT` <type>,
+  `Nombre - NVARCHAR` <type>,
+  `Correo - NVARCHAR` <type>,
+  `Programa - NVARCHAR` <type>,
+  FOREIGN KEY (`Nombre - NVARCHAR`)
+      REFERENCES `Matriculas`(`Nota_Final -DECIMAL`)
+);
+
+CREATE TABLE `Cursos` (
+  `ID_Curso PK -  INT` <type>,
+  `Nombre - NVARCHAR` <type>,
+  `Creditos - INT` <type>,
+  `ID_ Profesor FK - INT` <type>,
+  FOREIGN KEY (`ID_ Profesor FK - INT`)
+      REFERENCES `Estudiantes`(`Nombre - NVARCHAR`)
+);
+
